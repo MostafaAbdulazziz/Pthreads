@@ -1,9 +1,10 @@
-# Makefile for Multithreaded Merge Sort (Lab 4 - Part 1)
+
 
 CC = gcc
+
 CFLAGS = -Wall -pthread
 TARGET = merge_sort
-SRC = merge_sort.c
+SRC = Merge_sort.c
 
 all_merge_sort: $(TARGET)
 
@@ -13,5 +14,5 @@ $(TARGET): $(SRC)
 run_merge_sort: $(TARGET)
 	./$(TARGET)
 
-clean_merge_sort:
+clean_:
 	rm -f $(TARGET)
