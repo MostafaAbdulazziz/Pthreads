@@ -99,6 +99,16 @@ int main() {
 
     // Make the required changes inorder to be able to call the Thread fn
     /*You code*/
+    
+    // Create the initial thread arguments
+    ThreadArgs args = {0, n - 1, arr};
+    
+    // Create the initial thread to start the merge sort
+    pthread_t initial_thread;
+    pthread_create(&initial_thread, NULL, threaded_merge_sort, &args);
+    
+    // Wait for the sorting to complete
+    pthread_join(initial_thread, NULL);
 
     printf("Sorted array:\n");
     for (int i = 0; i < n; i++) {
