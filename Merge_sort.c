@@ -50,6 +50,36 @@ void* threaded_merge_sort(void* arg) {
 
     // you have to Implement the full function to be using the merge function
     // and to call it in the main
+    ThreadArgs* args = (ThreadArgs*)arg;
+    int left = args->left;
+    int right = args->right;
+    int *arr = args->arr;
+    
+    // Base case
+    if (left >= right) {
+        pthread_exit(NULL);
+    }
+    
+    int mid = left + (right - left) / 2;
+    
+    // Create arguments for the two sub-arrays
+    ThreadArgs left_args = {left, mid, arr};
+    ThreadArgs right_args = {mid + 1, right, arr};
+    
+    // Create two threads for sorting the left and right halves
+    pthread_t left_thread, right_thread;
+    
+    pthread_create(&left_thread, NULL, threaded_merge_sort, &left_args);
+    pthread_create(&right_thread, NULL, threaded_merge_sort, &right_args);
+    
+    // Wait for both threads to complete
+    pthread_join(left_thread, NULL);
+    pthread_join(right_thread, NULL);
+    
+    // Merge the two sorted halves
+    merge(arr, left, mid, right);
+    
+    pthread_exit(NULL);
 }
 
 int main() {
