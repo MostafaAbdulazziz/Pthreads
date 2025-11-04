@@ -83,7 +83,7 @@ void* threaded_merge_sort(void* arg) {
 }
 
 int main() {
-    FILE* file = fopen("sample_input.txt", "r");
+    FILE* file = fopen("sample_input_merge.txt", "r");
     if (!file) {
         printf("Error opening file.\n");
         return 1;
